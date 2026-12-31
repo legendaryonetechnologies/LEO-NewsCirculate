@@ -1,0 +1,21 @@
+{
+  "name": "LEO NewsCirculate",
+  "short_name": "NewsCirculate",
+  "description": "Newspaper edition circulation, subscriptions, agent copy allocation, returns and settlements. Powered by Legendary One.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#162A45",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

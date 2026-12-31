@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+
+  /* Newsprint Ivory, Ink Blue & Pressroom Red */
+  --color-newsprint-50: #fcfbf8;
+  --color-newsprint-100: #faf8f3;
+  --color-newsprint-200: #f3efe4;
+  --color-newsprint-300: #e6dfd0;
+  --color-newsprint-400: #cfc4ae;
+  --color-newsprint-500: #9a8f7a;
+
+  --color-ink-50: #eef2f7;
+  --color-ink-100: #d5dfec;
+  --color-ink-200: #adc0d8;
+  --color-ink-300: #7f9cc0;
+  --color-ink-400: #4f739f;
+  --color-ink-500: #2b4c76;
+  --color-ink-600: #1e3a5f;
+  --color-ink-700: #162a45;
+  --color-ink-800: #102035;
+  --color-ink-900: #0b1625;
+
+  --color-press-50: #fef2f2;
+  --color-press-100: #fee2e2;
+  --color-press-200: #fecaca;
+  --color-press-500: #dc2626;
+  --color-press-600: #b91c1c;
+  --color-press-700: #991b1b;
+  --color-press-800: #7f1d1d;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #faf8f3;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3efe4;
+    --bg-sidebar: #162a45;
+    --border-hairline: #e2dac9;
+    --border-strong: #c9bea6;
+    --text-primary: #142235;
+    --text-secondary: #4a596d;
+    --text-muted: #6c7785;
+    --accent-ink: #162a45;
+    --accent-press: #b91c1c;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-canvas: #0d1522;
+    --bg-surface: #141f31;
+    --bg-subtle: #1a2840;
+    --bg-sidebar: #0b121e;
+    --border-hairline: #24344d;
+    --border-strong: #364b6d;
+    --text-primary: #f1ede4;
+    --text-secondary: #b7c3d4;
+    --text-muted: #8b9bb3;
+    --accent-ink: #d5dfec;
+    --accent-press: #ef4444;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--border-hairline);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 42, 69, 0.22);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(213, 223, 236, 0.22);
+}
+
+/* Print Styles for Invoices, Statements & Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
+.print-only {
+  display: none;
+}
